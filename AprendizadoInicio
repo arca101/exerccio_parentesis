@@ -1,0 +1,47 @@
+public class Correcao
+{
+    public Stack<char> parentesis;
+    public void Exp(string expressao)
+    {
+        parentesis = new();
+        int contador = 0;
+        bool falta = false;
+        
+        foreach (char ch in expressao)
+        {
+            if (ch.Equals(')') || ch.Equals(']') || ch.Equals('}')) contador++;
+            if (ch.Equals('(') || ch.Equals('[') || ch.Equals('{'))
+            {
+                parentesis.Push(ch);
+                
+            }
+            if (parentesis.Count != 0)
+            {
+                if (ch.Equals(')') && parentesis.Peek().Equals('(') || ch.Equals(']') && parentesis.Peek().Equals('[') || ch.Equals('}') && parentesis.Peek().Equals('{'))
+                {
+                    parentesis.Pop();
+                    contador--;
+                }
+
+            }
+            else if (ch.Equals(')') || ch.Equals(']') || ch.Equals('}'))
+            {
+                falta = true;
+            }
+            //Console.WriteLine($"char = {ch} parentesis.Count = {parentesis.Count}");
+            //Console.WriteLine($"falta = {falta}");
+            //if (parentesis.Count != 0)
+            //{
+            //    Console.WriteLine($"Peek = {parentesis.Peek()}");
+            //}
+        }
+        if (parentesis.Count() != 0 || falta || contador != 0)
+        {
+            Console.WriteLine($"Sua expressão possui número de parentesis desbalenceado");
+        }
+        else
+        {
+            Console.WriteLine($"Número balanceado");
+        }
+    }
+}
